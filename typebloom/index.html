@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Typebloom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+    <span id="welcome"></span>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <h1>Typebloom</h1>
+
+  <div class="stats">
+    <div>WPM: <span id="wpm">0</span></div>
+    <div>Accuracy: <span id="accuracy">100</span>%</div>
+    <div>Time: <span id="time">0</span>s</div>
+  </div>
+
+  <div id="text-display" class="text-display"></div>
+
+  <textarea id="input" placeholder="Start typing here..." autofocus></textarea>
+
+  <div class="controls">
+    <select id="level">
+      <option value="easy">Easy</option>
+      <option value="medium">Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+
+    <button onclick="restart()">Restart</button>
+  </div>
+
+  <div class="progress-bar">
+    <div id="progress" class="progress"></div>
+  </div>
+
+  <h3>History</h3>
+  <ul id="history"></ul>
+
+</div>
+
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

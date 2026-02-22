@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Typebloom Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body dark">
+
+<div class="theme-toggle">
+  <button onclick="toggleTheme()">🌙</button>
+</div>
+
+<div class="login-wrapper">
+  <div class="glow glow1"></div>
+  <div class="glow glow2"></div>
+
+  <div class="login-card">
+    <h1 class="logo">Typebloom</h1>
+    <p class="tagline">Train. Improve. Master typing.</p>
+
+    <div class="input-group">
+      <input type="text" id="username" placeholder="Enter username">
+      <button id="enterBtn" onclick="login(event)">Enter</button>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script>
+function login(e) {
+  const username = document.getElementById("username").value.trim();
+  if (!username) return alert("Enter username");
+  // Ripple effect
+  createRipple(e);
+
+  setTimeout(() => {
+    localStorage.setItem("typebloomUser", username);
+    window.location.href = "index.html";
+  }, 300);
+}
+
+function createRipple(event) {
+  const button = event.currentTarget;
+  const circle = document.createElement("span");
+  const diameter = Math.max(button.clientWidth, button.clientHeight);
+  const radius = diameter / 2;
+
+  circle.style.width = circle.style.height = `${diameter}px`;
+  circle.style.left = `${event.offsetX - radius}px`;
+  circle.style.top = `${event.offsetY - radius}px`;
+  circle.classList.add("ripple");
+
+  const ripple = button.getElementsByClassName("ripple")[0];
+  if (ripple) ripple.remove();
+
+  button.appendChild(circle);
+}
+
+function toggleTheme() {
+  const body = document.body;
+  body.classList.toggle("light");
+  body.classList.toggle("dark");
+
+  const btn = document.querySelector(".theme-toggle button");
+  btn.textContent = body.classList.contains("dark") ? "🌙" : "☀️";
+}
+</script>
+</body>
+</html>
